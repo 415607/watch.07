@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA WATCHES | 瑞士頂級機械腕錶工藝</title>
+  <!-- 引入 Google Fonts 高級襯線與現代無襯線字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-body: #FAF9F6;
+      --bg-white: #FFFFFF;
+      --text-dark: #1A1A1A;
+      --text-muted: #6E6D6A;
+      --accent-gold: #C5A059;
+      --border-light: #EBE9E4;
+      --card-radius: 16px;
+      --container-width: 1200px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s ease;
+    }
+
+    .container {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= 1. 頂部導覽列 ================= */
+    header {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+    }
+
+    .logo svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--text-dark);
+    }
+
+    .nav-links {
+      position: relative;
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-block;
+      padding: 6px 0;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    /* 跟隨點擊選項的滑動黑線 */
+    .nav-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background-color: var(--text-dark);
+      transition: left 0.35s cubic-bezier(0.25, 1, 0.5, 1), width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      pointer-events: none;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background-color: var(--text-dark);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= 2. 頂端主視覺 Hero Banner (置入 top.jpg) ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 620px;
+      background-color: #0D0B0A;
+      background-image: 
+        linear-gradient(90deg, rgba(12, 10, 9, 0.92) 0%, rgba(12, 10, 9, 0.5) 48%, rgba(12, 10, 9, 0.1) 100%),
+        url('666/top.jpg');
+      background-size: cover;
+      background-position: 75% 52%;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FFFFFF;
+    }
+
+    .hero-left {
+      max-width: 540px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 36px;
+      font-weight: 300;
+      max-width: 420px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #FFFFFF;
+      color: #111111;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-gold);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .hero-floating-note {
+      align-self: flex-start;
+      margin-top: -60px;
+      text-align: right;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: 'Cormorant Garamond', italic;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.3;
+      transform: rotate(-6deg);
+      border-left: 2px solid var(--accent-gold);
+      padding-left: 14px;
+    }
+
+    /* ================= 3. 品牌四大保障欄 ================= */
+    .features-bar {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 28px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: #F6F4EF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-dark);
+    }
+
+    .feature-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .feature-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ================= 通用區塊標題 ================= */
+    .section {
+      padding: 64px 0 24px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span {
+      color: var(--accent-gold);
+      font-size: 20px;
+    }
+
+    .view-all {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .view-all:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ================= 4. Shop by Category 腕錶系列分類 ================= */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .category-card {
+      border-radius: var(--card-radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 310px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    }
+
+    .cat-1 { background-color: #EAEFF4; }
+    .cat-2 { background-color: #EBF1EC; }
+    .cat-3 { background-color: #F7F1E3; }
+    .cat-4 { background-color: #EFEBF5; }
+
+    .cat-img-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .cat-img-wrap img {
+      width: 155px;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+      transition: transform 0.4s ease;
+    }
+
+    .category-card:hover .cat-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .cat-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 16px;
+    }
+
+    .cat-footer h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .cat-footer p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .arrow-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* ================= 5. Best Sellers 經典熱銷錶款 ================= */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background-color: var(--bg-white);
+      border-radius: var(--card-radius);
+      padding: 16px;
+      border: 1px solid var(--border-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+    }
+
+    .product-img-box {
+      background-color: #F4F3EF;
+      border-radius: 12px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-box img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .add-cart-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-body);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+    }
+
+    .add-cart-btn:hover {
+      background-color: var(--text-dark);
+      color: #FFFFFF;
+      border-color: var(--text-dark);
+    }
+
+    /* ================= 6. 底部雙欄廣告與電子報訂閱 ================= */
+    .promo-section {
+      padding: 56px 0 72px;
+      scroll-margin-top: 76px;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+    }
+
+    .promo-banner {
+      border-radius: var(--card-radius);
+      background-image: 
+        linear-gradient(120deg, rgba(15,15,15,0.82) 0%, rgba(15,15,15,0.25) 100%),
+        url('666/top.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 36px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 230px;
+    }
+
+    .promo-banner h3 {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+      font-size: 28px;
+      line-height: 1.25;
+      max-width: 240px;
+    }
+
+    .promo-banner span {
+      font-size: 13px;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .newsletter-card {
+      background-color: #EBF1F6;
+      border-radius: var(--card-radius);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-margin-top: 90px;
+    }
+
+    .newsletter-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 10px 0 6px;
+    }
+
+    .newsletter-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 18px;
+      border-radius: 50px;
+      border: 1px solid #D5DEE6;
+      background-color: #FFFFFF;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .newsletter-form button:hover {
+      background-color: var(--accent-gold);
+    }
+
+    /* ================= 7. 頁尾 Footer ================= */
+    footer {
+      background-color: #1E1E1E;
+      color: #A0A0A0;
+      padding: 28px 0;
+      font-size: 12px;
+    }
+
+    .footer-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+    }
+
+    /* ================= 響應式設計 ================= */
+    @media (max-width: 992px) {
+      .features-grid,
+      .category-grid,
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .promo-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 42px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        height: 480px;
+        background-position: center;
+      }
+      .hero-floating-note {
+        display: none;
+      }
+      .features-grid,
+      .category-grid,
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 頂部導覽列 -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#top" class="logo" id="logoBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 14"></polyline>
+          <path d="M9 2h6"></path>
+          <path d="M9 22h6"></path>
+        </svg>
+        AURELIA
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top" class="active">首頁 Home</a></li>
+        <li><a href="#collections">腕錶系列 Collections</a></li>
+        <li><a href="#bestsellers">熱銷錶款 Best Sellers</a></li>
+        <li><a href="#craft">製錶工藝 Craftsmanship</a></li>
+        <li><a href="#journal">鐘錶誌 Journal</a></li>
+        <span class="nav-indicator" id="navIndicator"></span>
+      </ul>
+
+      <div class="nav-icons">
+        <button class="icon-btn" aria-label="搜尋">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="會員中心">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="購物車" onclick="addToCart()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 頂端主視覺 Hero Banner -->
+  <section class="hero" id="top">
+    <div class="container hero-content">
+      <div class="hero-left">
+        <span class="hero-eyebrow">SWISS HAUTE HORLOGERIE</span>
+        <h1 class="hero-title">Precision Gears,<br>Timeless Legacy.</h1>
+        <p class="hero-subtitle">
+          百年微米級鏤空機芯工藝，將每一秒的機械律動，凝鍊為腕間永恆的藝術傳承。
+        </p>
+        
+        <a href="666/top.jpg" class="btn-primary">
+          探索腕錶系列
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-floating-note">
+        Crafted to perfection,<br>
+        engineered for eternity.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 四大尊榮保障欄 -->
+  <section class="features-bar">
+    <div class="container features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>全球保價直送</h4>
+          <p>專屬裝甲物流安全送達</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>五年全球原廠保固</h4>
+          <p>瑞士官方天文台認證機芯</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>手工倒角打磨</h4>
+          <p>大師級製錶師全手工組裝</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>獨立編號限量發行</h4>
+          <p>附專屬收藏證書與銘牌</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 腕錶系列分類 -->
+  <section class="section" id="collections">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category <span>✦</span></h2>
+        <a href="#" class="view-all">查看全部系列 →</a>
+      </div>
+
+      <div class="category-grid">
+        <a href="#" class="category-card cat-1">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=500&q=80" alt="鏤空陀飛輪系列">
+          </div>
+          <div class="cat-footer">
+            <div>
+              <h3>Tourbillon 陀飛輪</h3>
+              <p>極致抗地心引力工藝</p>
+            </div>
+            <span class="arrow-circle">→</span>
+          </div>
+        </a>
+
+        <a href="#" class="category-card cat-2">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=500&q=80" alt="經典正裝腕錶">
+          </div>
+          <div class="cat-footer">
+            <div>
+              <h3>Classic 正裝系列</h3>
+              <p>超薄錶殼與優雅比例</p>
+            </div>
+            <span class="arrow-circle">→</span>
+          </div>
+        </a>
+
+        <a href="#" class="category-card cat-3">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=500&q=80" alt="專業潛水計時">
+          </div>
+          <div class="cat-footer">
+            <div>
+              <h3>Chronograph 計時碼錶</h3>
+              <p>精準測速與運動美學</p>
+            </div>
+            <span class="arrow-circle">→</span>
+          </div>
+        </a>
+
+        <a href="#" class="category-card cat-4">
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=500&q=80" alt="限量珍藏套組">
+          </div>
+          <div class="cat-footer">
+            <div>
+              <h3>Limited 限量典藏</h3>
+              <p>稀有貴金屬與複雜功能</p>
+            </div>
+            <span class="arrow-circle">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 經典熱銷錶款 -->
+  <section class="section" id="bestsellers">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Best Sellers <span>✦</span></h2>
+        <a href="#" class="view-all">瀏覽全部錶款 →</a>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img-box">
+            <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=600&q=80" alt="Skeleton Calibre 01">
+          </div>
+          <div class="product-info">
+            <div>
+              <h3 class="product-title">Calibre 01 鏤空機械錶</h3>
+              <p class="product-price">NT$ 188,000</p>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart()" title="加入購物車">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-box">
+            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80" alt="Heritage Moonphase">
+          </div>
+          <div class="product-info">
+            <div>
+              <h3 class="product-title">Heritage 月相盈虧腕錶</h3>
+              <p class="product-price">NT$ 145,000</p>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart()" title="加入購物車">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-box">
+            <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=600&q=80" alt="Royal Gold Chronograph">
+          </div>
+          <div class="product-info">
+            <div>
+              <h3 class="product-title">Aurelia 18K玫瑰金計時錶</h3>
+              <p class="product-price">NT$ 265,000</p>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart()" title="加入購物車">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-box">
+            <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=600&q=80" alt="Abyssal Diver 300M">
+          </div>
+          <div class="product-info">
+            <div>
+              <h3 class="product-title">Abyssal 300米深潛機械錶</h3>
+              <p class="product-price">NT$ 128,000</p>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart()" title="加入購物車">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 底部品牌故事與藏家俱樂部訂閱 -->
+  <section class="promo-section" id="craft">
+    <div class="container promo-grid">
+      <div class="promo-banner">
+        <h3>Curate Your<br>Watch Collection</h3>
+        <span>探索日內瓦製錶工坊與私人訂製服務 →</span>
+      </div>
+
+      <div class="newsletter-card" id="journal">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 14"></polyline>
+        </svg>
+        <h3>Join Our Collector's Club</h3>
+        <p>搶先獲得限量版腕錶發布資訊、私人鑑賞會邀請與製錶工藝專刊。</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('感謝您的訂閱！歡迎加入 AURELIA 藏家俱樂部。');">
+          <input type="email" placeholder="請輸入您的電子信箱" required>
+          <button type="submit">立即訂閱</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 深色頁尾 -->
+  <footer>
+    <div class="container footer-wrapper">
+      <div>© 2026 AURELIA Watches. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="#top">首頁</a></li>
+        <li><a href="#collections">腕錶系列</a></li>
+        <li><a href="#bestsellers">熱銷錶款</a></li>
+        <li><a href="#craft">製錶工藝</a></li>
+        <li><a href="#journal">聯絡我們</a></li>
+      </ul>
+      <div class="social-icons">
+        <a href="#" class="social-dot">IG</a>
+        <a href="#" class="social-dot">FB</a>
+        <a href="#" class="social-dot">YT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 互動腳本：購物車計數 & 導覽列文字變黑與滑動底線 -->
+  <script>
+    let count = 0;
+    function addToCart() {
+      count++;
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    const navContainer = document.getElementById('navLinks');
+    const navLinks = navContainer.querySelectorAll('a');
+    const indicator = document.getElementById('navIndicator');
+
+    function moveIndicator(target) {
+      if (!target || !indicator) return;
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        link.style.color = '#6E6D6A';
+        link.style.fontWeight = '500';
+      });
+
+      target.classList.add('active');
+      target.style.color = '#1A1A1A';
+      target.style.fontWeight = '700';
+
+      const containerRect = navContainer.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+
+      indicator.style.left = (targetRect.left - containerRect.left) + 'px';
+      indicator.style.width = targetRect.width + 'px';
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        moveIndicator(this);
+      });
+    });
+
+    document.getElementById('logoBtn').addEventListener('click', function () {
+      moveIndicator(navLinks[0]);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => moveIndicator(navLinks[0]));
+    window.addEventListener('load', () => moveIndicator(document.querySelector('#navLinks a.active') || navLinks[0]));
+    window.addEventListener('resize', () => moveIndicator(document.querySelector('#navLinks a.active') || navLinks[0]));
+  </script>
+</body>
+</html>
